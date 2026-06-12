@@ -1,0 +1,8 @@
+{
+  "name": "Fuchor City Guest House",
+  "description": "Premium short-stay guest house in Buea, Cameroon. Your Peaceful Luxury Home.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

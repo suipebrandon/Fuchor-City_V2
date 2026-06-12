@@ -1,0 +1,16 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary-black: #0a0a0a;
+  --color-rich-black: #121212;
+  --color-dark-gray: #1f1f1f;
+  --color-primary-gold: #d4af37;
+  --color-accent-green: #00a651;
+  --color-off-white: #fafafa;
+
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
