@@ -12,17 +12,17 @@ import type { Booking } from "../types";
 export default function Admin() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState("");
 
   const fetchBookings = async () => {
     try {
       const res = await fetch("/api/bookings");
-      if (res.ok) {
-        const data = await res.json();
-        setBookings(data);
-      }
+      if (!res.ok) throw new Error(`Bookings API returned ${res.status}`);
+      setBookings(await res.json());
     } catch (error) {
+      setLoadFailed(true);
       console.error("Failed to fetch bookings:", error);
     } finally {
       setLoading(false);
@@ -224,6 +224,16 @@ export default function Admin() {
                       className="px-6 py-8 text-center text-gray-500 dark:text-gray-400"
                     >
                       Loading bookings...
+                    </td>
+                  </tr>
+                ) : loadFailed ? (
+                  <tr>
+                    <td
+                      colSpan={7}
+                      className="px-6 py-8 text-center text-gray-500 dark:text-gray-400"
+                    >
+                      Online bookings aren't connected yet. Booking requests
+                      arrive on the host's WhatsApp.
                     </td>
                   </tr>
                 ) : bookings.length === 0 ? (
